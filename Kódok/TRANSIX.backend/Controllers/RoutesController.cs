@@ -18,7 +18,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/routes/stops
         [HttpPost("stops")]
         public async Task<IActionResult> CreateStop(CreateStopDto dto)
         {
@@ -37,7 +36,6 @@ namespace Transix.Api.Controllers
             return Ok(stop);
         }
 
-        // GET: api/routes/stops
         [HttpGet("stops")]
         public async Task<IActionResult> GetStops()
         {
@@ -45,7 +43,6 @@ namespace Transix.Api.Controllers
             return Ok(stops);
         }
 
-        // POST: api/routes
         [HttpPost]
         public async Task<IActionResult> CreateRoute(CreateRouteDto dto)
         {
@@ -62,7 +59,6 @@ namespace Transix.Api.Controllers
             return Ok(route);
         }
 
-        // POST: api/routes/add-stop
         [HttpPost("add-stop")]
         public async Task<IActionResult> AddStopToRoute(AddRouteStopDto dto)
         {

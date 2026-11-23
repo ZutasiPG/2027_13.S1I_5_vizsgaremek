@@ -1,20 +1,21 @@
+#region using
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Transix.Api.Data;
-
+#endregion
+#region builder
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Services.AddControllers();
-
-// Adatbázis kapcsolat
+#endregion
+#region adatb kapcs
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
-
-// JWT Hitelesítés
+#endregion
+#region JWT hit
 var jwtSecret = builder.Configuration["JwtSettings:Secret"];
 builder.Services.AddAuthentication(options =>
 {
@@ -31,8 +32,8 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = false
     };
 });
-
-// Swagger felkészítése Bearer Token kezelésére
+#endregion
+#region swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -63,14 +64,15 @@ builder.Services.AddSwaggerGen(c =>
         }
     });
 });
-
+#endregion
+#region app
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
+//if (app.Environment.IsDevelopment())
+//{
     app.UseSwagger();
     app.UseSwaggerUI();
-}
+//}
 
 app.UseAuthentication();
 app.UseAuthorization();
@@ -78,3 +80,4 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+#endregion

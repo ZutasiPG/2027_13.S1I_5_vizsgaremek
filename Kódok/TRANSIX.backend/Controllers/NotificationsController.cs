@@ -15,7 +15,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // GET: api/notifications/user/{userId}
         [HttpGet("user/{userId}")]
         public async Task<IActionResult> GetUserNotifications(ulong userId)
         {
@@ -27,7 +26,6 @@ namespace Transix.Api.Controllers
             return Ok(notifications);
         }
 
-        // PUT: api/notifications/{id}/read
         [HttpPut("{id}/read")]
         public async Task<IActionResult> MarkAsRead(ulong id)
         {

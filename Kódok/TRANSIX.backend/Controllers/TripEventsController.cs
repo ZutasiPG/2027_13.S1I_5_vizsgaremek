@@ -17,8 +17,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/tripevents
-        // Esemény rögzítése, járat késésének frissítése és automatikus értesítés az utasoknak
         [HttpPost]
         public async Task<IActionResult> CreateEvent(CreateTripEventDto dto)
         {
@@ -37,14 +35,13 @@ namespace Transix.Api.Controllers
 
             _context.TripEvents.Add(tripEvent);
 
-            // Késés és járatstátusz frissítése
+
             trip.DelayMinutes += dto.DelayMinutesAdded;
             if (trip.DelayMinutes > 0 && trip.Status != TripStatus.cancelled)
             {
                 trip.Status = TripStatus.delayed;
             }
 
-            // Értesítés generálása a járatra jegyet váltott összes utasnak
             var passengerUserIds = await _context.Tickets
                 .Where(t => t.TripId == dto.TripId && (t.Status == TicketStatus.purchased || t.Status == TicketStatus.validated))
                 .Select(t => t.UserId)
@@ -67,8 +64,11 @@ namespace Transix.Api.Controllers
             return Ok(new { message = "Rendkívüli esemény rögzítve, értesítések elküldve!", tripEventId = tripEvent.Id, currentDelay = trip.DelayMinutes });
         }
 
-        // PUT: api/tripevents/trips/{tripId}/status
-        // Élő állapot, GPS pozíció és késés frissítése a sofőr/diszpécser által
+
+
+
+
+
         [HttpPut("trips/{tripId}/status")]
         public async Task<IActionResult> UpdateTripStatus(ulong tripId, UpdateTripStatusDto dto)
         {
@@ -94,10 +94,9 @@ namespace Transix.Api.Controllers
             return Ok(new { message = "Járat állapota sikeresen frissítve!", status = trip.Status.ToString(), delay = trip.DelayMinutes });
         }
 
-        // GET: api/tripevents/trip/{tripId}
-        [HttpGet("trip/{tripId}")]
-        public async Task<IActionResult> GetEventsForTrip(ulong tripId)
-        {
+ 
+       [HttpGet("trip/{tripId}")]
+        public async Task<IActionResult> GetEventsForTrip(ulong tripId){
             var events = await _context.TripEvents
                 .Where(e => e.TripId == tripId)
                 .OrderByDescending(e => e.CreatedAt)

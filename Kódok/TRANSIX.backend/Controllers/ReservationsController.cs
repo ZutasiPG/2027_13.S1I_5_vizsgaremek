@@ -17,15 +17,12 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/reservations/generate-seats
-        // Ülések automatikus legyártása egy járműhöz sorszám és oszlopszám alapján
         [HttpPost("generate-seats")]
         public async Task<IActionResult> GenerateSeats(GenerateSeatsDto dto)
         {
             var vehicle = await _context.Vehicles.FindAsync(dto.VehicleId);
             if (vehicle == null) return NotFound("A jármű nem található!");
 
-            // Meglévő ülések törlése a járműről az újrageneráláshoz
             var existingSeats = _context.Seats.Where(s => s.VehicleId == dto.VehicleId);
             _context.Seats.RemoveRange(existingSeats);
 
@@ -45,7 +42,7 @@ namespace Transix.Api.Controllers
                         RowNum = row,
                         ColNum = col,
                         IsWindow = isWindow,
-                        IsAccessible = (row == 1) // Az első sor akadálymentesített
+                        IsAccessible = (row == 1) 
                     });
 
                     seatCounter++;
@@ -58,8 +55,6 @@ namespace Transix.Api.Controllers
             return Ok(new { message = $"{seats.Count} ülés sikeresen legyártva a járműhöz!", count = seats.Count });
         }
 
-        // GET: api/reservations/seats/{tripId}
-        // Egy adott járat összes ülésének lekérdezése foglaltsági állapottal
         [HttpGet("seats/{tripId}")]
         public async Task<IActionResult> GetSeatsForTrip(ulong tripId)
         {
@@ -88,8 +83,6 @@ namespace Transix.Api.Controllers
             return Ok(result);
         }
 
-        // POST: api/reservations/reserve
-        // Ülés lefoglalása érvényes jegy birtokában
         [HttpPost("reserve")]
         public async Task<IActionResult> ReserveSeat(ReserveSeatDto dto)
         {
@@ -103,7 +96,7 @@ namespace Transix.Api.Controllers
             if (seat == null || seat.VehicleId != trip.VehicleId)
                 return BadRequest("Érvénytelen ülés a kiválasztott járat járművéhez!");
 
-            // Ellenőrzés: Foglalt-e már az ülés ezen a járaton?
+
             bool isAlreadyReserved = await _context.Reservations.AnyAsync(r =>
                 r.TripId == dto.TripId &&
                 r.SeatId == dto.SeatId &&
@@ -112,7 +105,7 @@ namespace Transix.Api.Controllers
             if (isAlreadyReserved)
                 return BadRequest("Ez az ülés már foglalt ezen a járaton!");
 
-            // Ellenőrzés: Van-e már ehhez a jegyhez foglalás?
+
             bool ticketHasReservation = await _context.Reservations.AnyAsync(r =>
                 r.TicketId == dto.TicketId &&
                 r.Status == ReservationStatus.reserved);

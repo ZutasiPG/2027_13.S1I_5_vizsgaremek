@@ -17,7 +17,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/tickets/buy
         [HttpPost("buy")]
         public async Task<IActionResult> BuyTicket(BuyTicketDto dto)
         {
@@ -27,7 +26,6 @@ namespace Transix.Api.Controllers
             var trip = await _context.Trips.FindAsync(dto.TripId);
             if (trip == null) return NotFound("A járat nem található!");
 
-            // Megállók távolságának lekérdezése
             var startRouteStop = await _context.RouteStops
                 .FirstOrDefaultAsync(rs => rs.RouteId == trip.RouteId && rs.StopId == dto.StartStopId);
             var endRouteStop = await _context.RouteStops
@@ -38,13 +36,11 @@ namespace Transix.Api.Controllers
 
             decimal distanceKm = Math.Abs(endRouteStop.DistanceFromStartKm - startRouteStop.DistanceFromStartKm);
 
-            // Alapár meghatározása távolság alapján
             var fareRate = await _context.FareRates
                 .FirstOrDefaultAsync(f => distanceKm >= f.MinKm && distanceKm <= f.MaxKm);
 
             decimal basePrice = fareRate?.BasePrice ?? (distanceKm * 50);
 
-            // Kedvezmény százalékos beállítása
             decimal discountMultiplier = user.DiscountCategory switch
             {
                 DiscountCategory.student => 0.5m,
@@ -71,7 +67,6 @@ namespace Transix.Api.Controllers
             return Ok(ticket);
         }
 
-        // POST: api/tickets/validate
         [HttpPost("validate")]
         public async Task<IActionResult> ValidateTicket(ValidateTicketDto dto)
         {

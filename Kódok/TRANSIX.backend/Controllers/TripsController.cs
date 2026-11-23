@@ -17,7 +17,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/trips
         [HttpPost]
         public async Task<IActionResult> CreateTrip(CreateTripDto dto)
         {
@@ -37,10 +36,10 @@ namespace Transix.Api.Controllers
             return Ok(trip);
         }
 
-        // GET: api/trips
         [HttpGet]
         public async Task<IActionResult> GetTrips()
         {
+
             var trips = await _context.Trips.ToListAsync();
             return Ok(trips);
         }

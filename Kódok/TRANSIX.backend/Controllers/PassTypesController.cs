@@ -17,7 +17,7 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // GET: api/passtypes
+
         [HttpGet]
         public async Task<IActionResult> GetPassTypes()
         {
@@ -25,7 +25,6 @@ namespace Transix.Api.Controllers
             return Ok(passTypes);
         }
 
-        // POST: api/passtypes
         [HttpPost]
         public async Task<IActionResult> CreatePassType(CreatePassTypeDto dto)
         {
@@ -44,7 +43,6 @@ namespace Transix.Api.Controllers
             return Ok(passType);
         }
 
-        // PUT: api/passtypes/5/deactivate
         [HttpPut("{id}/deactivate")]
         public async Task<IActionResult> DeactivatePassType(ulong id)
         {

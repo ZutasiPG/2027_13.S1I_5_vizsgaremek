@@ -17,7 +17,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/vehicles
         [HttpPost]
         public async Task<IActionResult> CreateVehicle(CreateVehicleDto dto)
         {
@@ -36,7 +35,6 @@ namespace Transix.Api.Controllers
             return Ok(vehicle);
         }
 
-        // GET: api/vehicles
         [HttpGet]
         public async Task<IActionResult> GetVehicles()
         {

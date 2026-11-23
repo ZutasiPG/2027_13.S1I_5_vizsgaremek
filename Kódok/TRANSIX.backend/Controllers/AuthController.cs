@@ -53,7 +53,6 @@ namespace Transix.Api.Controllers
             return Ok(new { message = "Sikeres regisztráció!" });
         }
 
-        // POST: api/auth/login
         [HttpPost("login")]
         public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto)
         {
@@ -63,7 +62,6 @@ namespace Transix.Api.Controllers
                 return Unauthorized("Érvénytelen e-mail cím vagy jelszó!");
             }
 
-            // JWT token 
             string token = GenerateJwtToken(user);
 
             return Ok(new AuthResponseDto

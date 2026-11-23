@@ -17,7 +17,7 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // POST: api/passes/buy
+
         [HttpPost("buy")]
         public async Task<IActionResult> BuyPass(BuyPassDto dto)
         {

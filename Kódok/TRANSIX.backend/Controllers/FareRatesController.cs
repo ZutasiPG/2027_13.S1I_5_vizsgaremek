@@ -17,7 +17,6 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // GET: api/farerates
         [HttpGet]
         public async Task<IActionResult> GetFareRates()
         {
@@ -25,7 +24,6 @@ namespace Transix.Api.Controllers
             return Ok(fareRates);
         }
 
-        // POST: api/farerates
         [HttpPost]
         public async Task<IActionResult> CreateFareRate(CreateFareRateDto dto)
         {

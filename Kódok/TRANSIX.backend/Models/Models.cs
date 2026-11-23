@@ -1,6 +1,6 @@
 namespace Transix.Api.Models
 {
-    // ENUMOK
+    #region ENUMS
     public enum UserRole { passenger, driver, dispatcher, admin }
     public enum DiscountCategory { fullPrice, student, pensioner, disabled }
     public enum TripStatus { scheduled, inTransit, completed, cancelled, delayed }
@@ -9,8 +9,8 @@ namespace Transix.Api.Models
     public enum ReservationStatus { reserved, checkedIn, cancelled }
     public enum EventType { delay, breakdown, accident, detour, other }
     public enum NotificationType { tripDelay, passExpiry, routeChange, general }
-
-    // TÁBLÁK C# OSZTÁLYAI
+    #endregion
+    #region táblák
     public class User
     {
         public ulong Id { get; set; }
@@ -167,4 +167,5 @@ namespace Transix.Api.Models
         public bool IsRead { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
+    #endregion
 }

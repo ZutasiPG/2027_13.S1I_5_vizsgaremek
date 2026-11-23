@@ -16,14 +16,12 @@ namespace Transix.Api.Controllers
             _context = context;
         }
 
-        // 1. GET: api/Stops (Összes megálló lekérése)
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Stop>>> GetStops()
         {
             return await _context.Stops.ToListAsync();
         }
 
-        // 2. POST: api/Stops (Új megálló hozzáadása)
         [HttpPost]
         public async Task<ActionResult<Stop>> PostStop(Stop stop)
         {
