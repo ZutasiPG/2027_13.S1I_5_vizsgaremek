@@ -22,6 +22,7 @@ namespace Transix.Api.Data
         public DbSet<Reservation> Reservations { get; set; }
         public DbSet<TripEvent> TripEvents { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+        public DbSet<AuditLog> AuditLogs { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -36,6 +37,9 @@ namespace Transix.Api.Data
             modelBuilder.Entity<Reservation>().Property(r => r.Status).HasConversion<string>();
             modelBuilder.Entity<TripEvent>().Property(e => e.EventType).HasConversion<string>();
             modelBuilder.Entity<Notification>().Property(n => n.Type).HasConversion<string>();
+            modelBuilder.Entity<AuditLog>()
+                .Property(a => a.OperationType)
+                .HasConversion<string>();
         }
     }
 }

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "2UejIE3ehiQ=",
+  "dgSpecHash": "RBGNMmQTzc0=",
   "success": true,
   "projectFilePath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
   "expectedPackageFiles": [
@@ -11,15 +11,6 @@
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.0\\microsoft.entityframeworkcore.analyzers.8.0.0.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\8.0.0\\microsoft.entityframeworkcore.relational.8.0.0.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\8.0.0\\microsoft.extensions.caching.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.caching.memory\\8.0.0\\microsoft.extensions.caching.memory.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\8.0.0\\microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.logging\\8.0.0\\microsoft.extensions.logging.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.options\\8.0.0\\microsoft.extensions.options.8.0.0.nupkg.sha512",
-    "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.identitymodel.abstractions\\7.0.3\\microsoft.identitymodel.abstractions.7.0.3.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.identitymodel.jsonwebtokens\\7.0.3\\microsoft.identitymodel.jsonwebtokens.7.0.3.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\microsoft.identitymodel.logging\\7.0.3\\microsoft.identitymodel.logging.7.0.3.nupkg.sha512",
@@ -35,5 +26,42 @@
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\6.6.2\\swashbuckle.aspnetcore.swaggerui.6.6.2.nupkg.sha512",
     "C:\\Users\\UtasiZalan\\.nuget\\packages\\system.identitymodel.tokens.jwt\\7.0.3\\system.identitymodel.tokens.jwt.7.0.3.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'Microsoft.IdentityModel.JsonWebTokens' 7.0.3 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-59j7-ghrg-fj52",
+      "projectPath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "libraryId": "Microsoft.IdentityModel.JsonWebTokens",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'MySqlConnector' 2.3.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-473q-m89c-ghf8",
+      "projectPath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "libraryId": "MySqlConnector",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "Package 'System.IdentityModel.Tokens.Jwt' 7.0.3 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-59j7-ghrg-fj52",
+      "projectPath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\Kódok\\TRANSIX.backend\\TRANSIX.backend.csproj",
+      "libraryId": "System.IdentityModel.Tokens.Jwt",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
