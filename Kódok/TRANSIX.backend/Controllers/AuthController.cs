@@ -12,7 +12,6 @@ using Transix.Api.Models;
 
 namespace Transix.Api.Controllers
 {
-    [Authorize(Roles = "admin")]
     [Route("api/[controller]")]
     [ApiController]
     public class AuthController : ControllerBase
