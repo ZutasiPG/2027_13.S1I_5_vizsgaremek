@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Transix.Api.Data;
@@ -6,6 +7,7 @@ using Transix.Api.Models;
 
 namespace Transix.Api.Controllers
 {
+    [Authorize(Roles = "admin,dispatcher")]
     [Route("api/[controller]")]
     [ApiController]
     public class TripsController : ControllerBase
@@ -42,6 +44,22 @@ namespace Transix.Api.Controllers
 
             var trips = await _context.Trips.ToListAsync();
             return Ok(trips);
+        }
+        public record UpdateLocationDto(decimal Latitude, decimal Longitude);
+
+        // PUT: api/trips/{id}/location
+        [HttpPut("{id}/location")]
+        [Authorize(Roles = "driver,admin,dispatcher")]
+        public async Task<IActionResult> UpdateTripLocation(ulong id, [FromBody] UpdateLocationDto dto)
+        {
+            var trip = await _context.Trips.FindAsync(id);
+            if (trip == null) return NotFound("A menet nem található!");
+
+            trip.CurrentLatitude = dto.Latitude;
+            trip.CurrentLongitude = dto.Longitude;
+
+            await _context.SaveChangesAsync();
+            return Ok(new { message = "Pozíció frissítve", trip.Id, trip.CurrentLatitude, trip.CurrentLongitude });
         }
     }
 }

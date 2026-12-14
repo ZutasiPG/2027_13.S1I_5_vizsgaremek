@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Transix.Api.Data;
@@ -6,6 +7,7 @@ using Transix.Api.Models;
 
 namespace Transix.Api.Controllers
 {
+    [Authorize(Roles = "admin,dispatcher")]
     [Route("api/[controller]")]
     [ApiController]
     public class PassTypesController : ControllerBase

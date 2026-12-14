@@ -1,33 +1,69 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\",
+  "WorkspaceRootPath": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\vehiclescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\vehiclescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\statisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\statisticscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\auditlogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\auditlogscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\tripscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\tripscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\routescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\routescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\tripeventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\tripeventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\passtypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\passtypescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\controllers\\fareratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:controllers\\fareratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:models\\auditlog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\dtos\\userdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\dtos\\userdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:dtos\\userdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\models\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\models\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:models\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\dtos\\admindtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\dtos\\admindtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:dtos\\admindtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\utasizalan\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|c:\\users\\zutasi\\documents\\github\\2027_13.s1i_5_vizsgaremek\\k\u00F3dok\\transix.backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{38660843-0E5B-136E-1EEC-13B580F7BABA}|TRANSIX.backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -38,97 +74,225 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UsersController.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\UsersController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\UsersController.cs",
-              "RelativeToolTip": "Controllers\\UsersController.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAAAwwKgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T09:53:50.176Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "UserDtos.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\UserDtos.cs",
-              "RelativeDocumentMoniker": "DTOs\\UserDtos.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\UserDtos.cs",
-              "RelativeToolTip": "DTOs\\UserDtos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T09:53:17.031Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "AppDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Data\\AppDbContext.cs",
-              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Data\\AppDbContext.cs",
-              "RelativeToolTip": "Data\\AppDbContext.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAA6wBcAAAA+AAAAAAAAAA==",
+              "Title": "AuditLogsController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\AuditLogsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuditLogsController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\AuditLogsController.cs",
+              "RelativeToolTip": "Controllers\\AuditLogsController.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAIwB0AAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T09:41:55.87Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T18:41:25.027Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "AuditLog.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\AuditLog.cs",
-              "RelativeDocumentMoniker": "Models\\AuditLog.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\AuditLog.cs",
-              "RelativeToolTip": "Models\\AuditLog.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAABAAAAAAAAAA==",
+              "Title": "StatisticsController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\StatisticsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\StatisticsController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\StatisticsController.cs",
+              "RelativeToolTip": "Controllers\\StatisticsController.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAIwDQAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-08T09:51:17.023Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T18:40:36.742Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "AdminDtos.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\AdminDtos.cs",
-              "RelativeDocumentMoniker": "DTOs\\AdminDtos.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\AdminDtos.cs",
-              "RelativeToolTip": "DTOs\\AdminDtos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "TripsController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\TripsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TripsController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\TripsController.cs",
+              "RelativeToolTip": "Controllers\\TripsController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAwwD4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:58:47.532Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T18:35:49.641Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Models.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\Models.cs",
-              "RelativeDocumentMoniker": "Models\\Models.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\Models.cs",
-              "RelativeToolTip": "Models\\Models.cs",
-              "ViewState": "AgIAAEgAAAAAAAAAAAAAwAwAAAAEAAAAAAAAAA==",
+              "Title": "RoutesController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\RoutesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RoutesController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\RoutesController.cs",
+              "RelativeToolTip": "Controllers\\RoutesController.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAwwDsAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-23T17:57:39.809Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T18:35:37.543Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "VehiclesController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\VehiclesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\VehiclesController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\VehiclesController.cs",
+              "RelativeToolTip": "Controllers\\VehiclesController.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAxwC0AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T18:35:27.793Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T18:36:26Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsersController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "Controllers\\UsersController.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAwwEYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:53:50.176Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TripEventsController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\TripEventsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\TripEventsController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\TripEventsController.cs",
+              "RelativeToolTip": "Controllers\\TripEventsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T18:36:00.725Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PassTypesController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\PassTypesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PassTypesController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\PassTypesController.cs",
+              "RelativeToolTip": "Controllers\\PassTypesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T18:35:12.641Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FareRatesController.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\FareRatesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FareRatesController.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Controllers\\FareRatesController.cs",
+              "RelativeToolTip": "Controllers\\FareRatesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T18:34:35.074Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserDtos.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\UserDtos.cs",
+              "RelativeDocumentMoniker": "DTOs\\UserDtos.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\UserDtos.cs",
+              "RelativeToolTip": "DTOs\\UserDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:53:17.031Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "Data\\AppDbContext.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAA6wBcAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:41:55.87Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "AuditLog.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\AuditLog.cs",
+              "RelativeDocumentMoniker": "Models\\AuditLog.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\AuditLog.cs",
+              "RelativeToolTip": "Models\\AuditLog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-08T09:51:17.023Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AdminDtos.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\AdminDtos.cs",
+              "RelativeDocumentMoniker": "DTOs\\AdminDtos.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\DTOs\\AdminDtos.cs",
+              "RelativeToolTip": "DTOs\\AdminDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T17:58:47.532Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Models.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\Models.cs",
+              "RelativeDocumentMoniker": "Models\\Models.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Models\\Models.cs",
+              "RelativeToolTip": "Models\\Models.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAwAwAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-23T17:57:39.809Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\UtasiZalan\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Program.cs",
+              "ToolTip": "C:\\Users\\Zutasi\\Documents\\GitHub\\2027_13.S1I_5_vizsgaremek\\K\u00F3dok\\TRANSIX.backend\\Program.cs",
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-11T11:27:22.214Z"
+              "WhenOpened": "2026-09-11T11:27:22.214Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

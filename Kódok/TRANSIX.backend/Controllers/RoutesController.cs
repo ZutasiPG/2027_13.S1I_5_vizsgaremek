@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Transix.Api.Data;
@@ -7,6 +8,7 @@ using Route = Transix.Api.Models.Route;
 
 namespace Transix.Api.Controllers
 {
+    [Authorize(Roles = "admin,dispatcher")]
     [Route("api/[controller]")]
     [ApiController]
     public class RoutesController : ControllerBase
@@ -35,7 +37,30 @@ namespace Transix.Api.Controllers
 
             return Ok(stop);
         }
+        // GET: api/routes
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetRoutes([FromQuery] bool? onlyActive)
+        {
+            var query = _context.Routes.AsQueryable();
 
+            if (onlyActive == true)
+            {
+                query = query.Where(r => r.IsActive);
+            }
+
+            var routes = await query
+                .Select(r => new
+                {
+                    r.Id,
+                    r.RouteNumber,
+                    r.Name,
+                    r.IsActive
+                })
+                .ToListAsync();
+
+            return Ok(routes);
+        }
         [HttpGet("stops")]
         public async Task<IActionResult> GetStops()
         {

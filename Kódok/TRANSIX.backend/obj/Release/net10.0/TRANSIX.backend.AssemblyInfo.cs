@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TRANSIX.backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afc8afc9d7d405c116fd2451bb46d02efdb2e99d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b7b453845915dc8748bb34a536aa99f3c5cafd3")]
 [assembly: System.Reflection.AssemblyProductAttribute("TRANSIX.backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TRANSIX.backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

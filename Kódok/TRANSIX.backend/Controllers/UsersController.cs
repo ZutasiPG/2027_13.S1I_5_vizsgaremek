@@ -47,7 +47,34 @@ namespace Transix.Api.Controllers
                 user.UpdatedAt
             });
         }
+        // GET: api/users?role=driver
+        [HttpGet]
+        [Authorize(Roles = "admin,dispatcher")]
+        public async Task<IActionResult> GetUsers([FromQuery] UserRole? role)
+        {
+            var query = _context.Users.AsQueryable();
 
+            if (role.HasValue)
+            {
+                query = query.Where(u => u.Role == role.Value);
+            }
+
+            var users = await query
+                .Select(u => new
+                {
+                    u.Id,
+                    u.Email,
+                    u.FirstName,
+                    u.LastName,
+                    FullName = $"{u.LastName} {u.FirstName}",
+                    u.Phone,
+                    u.Role, 
+                    u.DiscountCategory
+                })
+                .ToListAsync();
+
+            return Ok(users);
+        }
         // PUT: api/users/{id}
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateUser(ulong id, UpdateUserDto dto)
