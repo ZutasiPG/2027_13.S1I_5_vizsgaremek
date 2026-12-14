@@ -1,0 +1,401 @@
+<Window x:Class="Transix.Dispatcher.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TRANSIX - Diszpécser Dashboard" Height="780" Width="1340"
+        WindowStartupLocation="CenterScreen" Background="#0F172A" Foreground="White">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#0F172A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#475569"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Margin" Value="0,2,0,8"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#0284C7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="RowBackground" Value="#1E293B"/>
+            <Setter Property="AlternatingRowBackground" Value="#0F172A"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+
+        <!-- FEJLÉC -->
+        <Border Grid.Row="0" Background="#1E293B" BorderBrush="#334155" BorderThickness="0,0,0,1" Padding="16,0">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Left">
+                    <TextBlock Text="TRANSIX" FontSize="20" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,12,0"/>
+                    <TextBlock Text="DISZPÉCSERI VEZÉRLŐPULT" FontSize="13" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+                    <CheckBox x:Name="ChkAutoRefresh" Content="Élő frissítés (15 mp)" Foreground="#CBD5E1" IsChecked="True" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                    <Button Content="↻ Frissítés most" Click="BtnRefreshAll_Click" Background="#334155" Margin="0,0,16,0"/>
+                    <TextBlock x:Name="TxtUserInfo" Foreground="#38BDF8" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- FŐ TARTALOM (TABOK) -->
+        <TabControl Grid.Row="1" Background="#0F172A" BorderThickness="0" Margin="10">
+
+            <!-- 1. TAB: ÉLŐ FORGALOMIRÁNYÍTÁS ÉS JÁRATOK -->
+            <TabItem Header="🚌 Élő Járatirányítás &amp; Események">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2.2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Bal oldal: KPI-k + Járat lista -->
+                    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+                        <!-- KPI kártyák -->
+                        <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,0,0,12">
+                            <Border Background="#1E293B" Padding="12" Margin="0,0,8,0" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Összes járat" Foreground="#94A3B8" FontSize="12"/>
+                                    <TextBlock x:Name="KpiTotalTrips" Text="0" FontSize="24" FontWeight="Bold" Foreground="White"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#1E293B" Padding="12" Margin="0,0,8,0" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Úton lévő járatok" Foreground="#94A3B8" FontSize="12"/>
+                                    <TextBlock x:Name="KpiInTransit" Text="0" FontSize="24" FontWeight="Bold" Foreground="#34D399"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#1E293B" Padding="12" Margin="0,0,8,0" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Késésben lévő" Foreground="#94A3B8" FontSize="12"/>
+                                    <TextBlock x:Name="KpiDelayed" Text="0" FontSize="24" FontWeight="Bold" Foreground="#FBBF24"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#1E293B" Padding="12" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Aktív flotta" Foreground="#94A3B8" FontSize="12"/>
+                                    <TextBlock x:Name="KpiVehicles" Text="0" FontSize="24" FontWeight="Bold" Foreground="#38BDF8"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <!-- Szűrő sáv -->
+                        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Státusz szűrő:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="#CBD5E1"/>
+                            <ComboBox x:Name="CmbTripFilter" Width="180" SelectionChanged="CmbTripFilter_SelectionChanged">
+                                <ComboBoxItem Content="Összes járat" IsSelected="True" Tag="-1"/>
+                                <ComboBoxItem Content="Tervezett (Scheduled)" Tag="0"/>
+                                <ComboBoxItem Content="Úton (InTransit)" Tag="1"/>
+                                <ComboBoxItem Content="Késik (Delayed)" Tag="4"/>
+                                <ComboBoxItem Content="Teljesítve (Completed)" Tag="2"/>
+                                <ComboBoxItem Content="Törölve (Cancelled)" Tag="3"/>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <!-- Járatok DataGrid -->
+                        <DataGrid x:Name="GridTrips" SelectionChanged="GridTrips_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Útvonal ID" Binding="{Binding RouteId}" Width="80"/>
+                                <DataGridTextColumn Header="Jármű ID" Binding="{Binding VehicleId}" Width="80"/>
+                                <DataGridTextColumn Header="Sofőr ID" Binding="{Binding DriverId}" Width="75"/>
+                                <DataGridTextColumn Header="Indulás" Binding="{Binding ScheduledDeparture, StringFormat=MM.dd HH:mm}" Width="105"/>
+                                <DataGridTextColumn Header="Érkezés" Binding="{Binding ScheduledArrival, StringFormat=MM.dd HH:mm}" Width="105"/>
+                                <DataGridTextColumn Header="Státusz" Binding="{Binding StatusText}" Width="130"/>
+                                <DataGridTextColumn Header="Élő GPS pozíció" Binding="{Binding GpsText}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <!-- Jobb oldal: Kiválasztott járat kezelése + Új járat -->
+                    <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!-- Kiválasztott járat műveletek -->
+                            <Border Background="#1E293B" Padding="14" CornerRadius="8" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="Kiválasztott járat kezelése" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TxtSelectedTripInfo" Text="Válasszon ki egy járatot a táblázatból!" Foreground="#CBD5E1" Margin="0,0,0,6"/>
+                                    <TextBlock x:Name="TxtOccupancyInfo" Text="Telítettség: -" Foreground="#34D399" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="Új járat státusz beállítása:" FontSize="12" Foreground="#94A3B8"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ComboBox x:Name="CmbNewTripStatus" Grid.Column="0" Margin="0,2,8,0">
+                                            <ComboBoxItem Content="0 - Tervezett" Tag="0" IsSelected="True"/>
+                                            <ComboBoxItem Content="1 - Úton" Tag="1"/>
+                                            <ComboBoxItem Content="2 - Teljesítve" Tag="2"/>
+                                            <ComboBoxItem Content="3 - Törölve" Tag="3"/>
+                                            <ComboBoxItem Content="4 - Késik" Tag="4"/>
+                                        </ComboBox>
+                                        <Button Grid.Column="1" Content="Mentés" Click="BtnUpdateTripStatus_Click"/>
+                                    </Grid>
+
+                                    <Separator Background="#334155" Margin="0,12"/>
+
+                                    <TextBlock Text="Rendkívüli esemény / Késés rögzítése (Utas értesítéssel):" FontSize="12" Foreground="#FBBF24" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CmbEventType">
+                                        <ComboBoxItem Content="0 - Késés (Delay)" Tag="0" IsSelected="True"/>
+                                        <ComboBoxItem Content="1 - Műszaki hiba (Breakdown)" Tag="1"/>
+                                        <ComboBoxItem Content="2 - Baleset (Accident)" Tag="2"/>
+                                        <ComboBoxItem Content="3 - Terelés (Detour)" Tag="3"/>
+                                        <ComboBoxItem Content="4 - Egyéb (Other)" Tag="4"/>
+                                    </ComboBox>
+                                    <TextBox x:Name="TxtEventDelay" ToolTip="Hozzáadott késés (perc)" Text="15"/>
+                                    <TextBox x:Name="TxtEventDesc" ToolTip="Leírás az utasoknak" Text="Forgalmi torlódás miatt késés várható."/>
+                                    <Button Content="⚠ Esemény rögzítése &amp; Értesítés" Background="#D97706" Click="BtnCreateTripEvent_Click"/>
+
+                                    <TextBlock Text="Járat eseménynaplója:" FontSize="12" Foreground="#94A3B8" Margin="0,12,0,4"/>
+                                    <ListBox x:Name="ListTripEvents" Height="95" Background="#0F172A" Foreground="#E2E8F0" BorderBrush="#334155"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Új járat kiírása -->
+                            <Border Background="#1E293B" Padding="14" CornerRadius="8">
+                                <StackPanel>
+                                    <TextBlock Text="Új járat indítása / tervezése" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                    <TextBlock Text="Útvonal ID:" FontSize="12" Foreground="#94A3B8"/>
+                                    <TextBox x:Name="TxtNewTripRouteId" Text="1"/>
+                                    <TextBlock Text="Jármű:" FontSize="12" Foreground="#94A3B8"/>
+                                    <ComboBox x:Name="CmbNewTripVehicle" DisplayMemberPath="DisplayName"/>
+                                    <TextBlock Text="Járművezető (Driver) User ID:" FontSize="12" Foreground="#94A3B8"/>
+                                    <TextBox x:Name="TxtNewTripDriverId" Text="2"/>
+                                    <TextBlock Text="Tervezett indulás (ÉÉÉÉ-HH-NN ÓÓ:PP):" FontSize="12" Foreground="#94A3B8"/>
+                                    <TextBox x:Name="TxtNewTripDep"/>
+                                    <TextBlock Text="Tervezett érkezés (ÉÉÉÉ-HH-NN ÓÓ:PP):" FontSize="12" Foreground="#94A3B8"/>
+                                    <TextBox x:Name="TxtNewTripArr"/>
+                                    <Button Content="+ Járat létrehozása" Background="#059669" Click="BtnCreateTrip_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- 2. TAB: FLOTTA ÉS ÜLŐHELYEK -->
+            <TabItem Header="🚐 Járműpark &amp; Ülőhelyek">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid x:Name="GridVehicles" Grid.Column="0" Margin="0,0,12,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Rendszám" Binding="{Binding LicensePlate}" Width="130"/>
+                            <DataGridTextColumn Header="Típus / Modell" Binding="{Binding Model}" Width="*"/>
+                            <DataGridTextColumn Header="Kapacitás (fő)" Binding="{Binding Capacity}" Width="120"/>
+                            <DataGridCheckBoxColumn Header="Aktív" Binding="{Binding IsActive}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Column="1">
+                        <Border Background="#1E293B" Padding="14" CornerRadius="8" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Új jármű felvétele" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                <TextBlock Text="Rendszám:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtVehPlate" Text="AA-BB-123"/>
+                                <TextBlock Text="Modell:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtVehModel" Text="Mercedes-Benz Tourismo"/>
+                                <TextBlock Text="Férőhelyek száma:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtVehCap" Text="50"/>
+                                <Button Content="+ Jármű mentése" Background="#059669" Click="BtnCreateVehicle_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#1E293B" Padding="14" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="Ülőhely-alaprajz generálás" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                <TextBlock Text="A kiválasztott járműhöz legenerálja az ülőhelyeket a kapacitása alapján:" TextWrapping="Wrap" Foreground="#94A3B8" FontSize="12" Margin="0,0,0,10"/>
+                                <Button Content="🪑 Ülőhelyek generálása a kijelölt buszhoz" Click="BtnGenerateSeats_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- 3. TAB: MEGÁLLÓK ÉS ÚTVONALAK -->
+            <TabItem Header="🗺 Megállók &amp; Útvonalak">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.4*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Megállók listája -->
+                    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+                        <TextBlock DockPanel.Dock="Top" Text="Rögzített megállóhelyek" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="GridStops">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                <DataGridTextColumn Header="Város" Binding="{Binding City}" Width="120"/>
+                                <DataGridTextColumn Header="Megálló neve" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Lat" Binding="{Binding Latitude}" Width="80"/>
+                                <DataGridTextColumn Header="Lon" Binding="{Binding Longitude}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <!-- Új megálló + Új útvonal -->
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <Border Background="#1E293B" Padding="14" CornerRadius="8" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Új megálló felvétele" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                <TextBlock Text="Város:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtStopCity" Text="Kecskemét"/>
+                                <TextBlock Text="Megálló neve:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtStopName" Text="Autóbusz-állomás"/>
+                                <TextBlock Text="Szélesség (Latitude):" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtStopLat" Text="46.9062"/>
+                                <TextBlock Text="Hosszúság (Longitude):" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtStopLon" Text="19.6913"/>
+                                <Button Content="+ Megálló létrehozása" Background="#059669" Click="BtnCreateStop_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#1E293B" Padding="14" CornerRadius="8">
+                            <StackPanel>
+                                <TextBlock Text="Új útvonal (vonal) létrehozása" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                                <TextBlock Text="Vonal száma:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtRouteNum" Text="1080"/>
+                                <TextBlock Text="Útvonal megnevezése:" FontSize="12" Foreground="#94A3B8"/>
+                                <TextBox x:Name="TxtRouteName" Text="Budapest - Kecskemét - Szeged"/>
+                                <Button Content="+ Útvonal létrehozása" Click="BtnCreateRoute_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Megálló rendelése útvonalhoz -->
+                    <Border Grid.Column="2" Background="#1E293B" Padding="14" CornerRadius="8" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Megálló hozzárendelése útvonalhoz" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                            <TextBlock Text="Útvonal ID:" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtRsRouteId" Text="1"/>
+                            <TextBlock Text="Megálló kiválasztása:" FontSize="12" Foreground="#94A3B8"/>
+                            <ComboBox x:Name="CmbRsStop" DisplayMemberPath="DisplayName"/>
+                            <TextBlock Text="Sorrend (StopOrder):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtRsOrder" Text="1"/>
+                            <TextBlock Text="Távolság az indulástól (km):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtRsDist" Text="0"/>
+                            <TextBlock Text="Menetidő az indulástól (perc):" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtRsTime" Text="0"/>
+                            <Button Content="+ Hozzárendelés az útvonalhoz" Background="#059669" Click="BtnAddRouteStop_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- 4. TAB: DÍJSZABÁS, BÉRLETEK & JOGOSULTSÁGOK -->
+            <TabItem Header="💳 Díjszabás, Bérletek &amp; Szerepkörök">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="0.8*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Viteldíjsávok -->
+                    <DockPanel Grid.Column="0" Margin="0,0,12,0">
+                        <Border DockPanel.Dock="Bottom" Background="#1E293B" Padding="12" CornerRadius="8" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Új viteldíjsáv" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                                <UniformGrid Columns="3">
+                                    <TextBox x:Name="TxtFareMin" ToolTip="Min km" Text="0" Margin="0,0,4,6"/>
+                                    <TextBox x:Name="TxtFareMax" ToolTip="Max km" Text="10" Margin="0,0,4,6"/>
+                                    <TextBox x:Name="TxtFarePrice" ToolTip="Alapár (Ft)" Text="450" Margin="0,0,0,6"/>
+                                </UniformGrid>
+                                <Button Content="+ Díjsáv rögzítése" Background="#059669" Click="BtnCreateFare_Click"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock DockPanel.Dock="Top" Text="Kilométer alapú viteldíjsávok" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="GridFares">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Min km" Binding="{Binding MinKm}" Width="80"/>
+                                <DataGridTextColumn Header="Max km" Binding="{Binding MaxKm}" Width="80"/>
+                                <DataGridTextColumn Header="Alapár (Ft)" Binding="{Binding BasePrice}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <!-- Bérlettípusok -->
+                    <DockPanel Grid.Column="1" Margin="0,0,12,0">
+                        <Border DockPanel.Dock="Bottom" Background="#1E293B" Padding="12" CornerRadius="8" Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Új bérlettípus" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,6"/>
+                                <TextBox x:Name="TxtPassName" ToolTip="Bérlet neve" Text="Havi teljesárú bérlet"/>
+                                <UniformGrid Columns="2">
+                                    <TextBox x:Name="TxtPassDays" ToolTip="Érvényesség (nap)" Text="30" Margin="0,0,4,6"/>
+                                    <TextBox x:Name="TxtPassPrice" ToolTip="Ár (Ft)" Text="9500" Margin="0,0,0,6"/>
+                                </UniformGrid>
+                                <ComboBox x:Name="CmbPassDiscount">
+                                    <ComboBoxItem Content="0 - Teljesárú (FullPrice)" Tag="0" IsSelected="True"/>
+                                    <ComboBoxItem Content="1 - Diák (Student)" Tag="1"/>
+                                    <ComboBoxItem Content="2 - Nyugdíjas (Pensioner)" Tag="2"/>
+                                    <ComboBoxItem Content="3 - Fogyatékkal élő (Disabled)" Tag="3"/>
+                                </ComboBox>
+                                <UniformGrid Columns="2">
+                                    <Button Content="+ Létrehozás" Background="#059669" Margin="0,0,4,0" Click="BtnCreatePass_Click"/>
+                                    <Button Content="Kijelölt deaktiválása" Background="#DC2626" Click="BtnDeactivatePass_Click"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock DockPanel.Dock="Top" Text="Aktív bérlettípusok" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="GridPasses">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="45"/>
+                                <DataGridTextColumn Header="Név" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Nap" Binding="{Binding DurationDays}" Width="55"/>
+                                <DataGridTextColumn Header="Ár (Ft)" Binding="{Binding Price}" Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+
+                    <!-- Szerepkör beállítása -->
+                    <Border Grid.Column="2" Background="#1E293B" Padding="14" CornerRadius="8" VerticalAlignment="Top">
+                        <StackPanel>
+                            <TextBlock Text="Felhasználói szerepkör módosítása" FontSize="15" FontWeight="Bold" Foreground="#38BDF8" Margin="0,0,0,8"/>
+                            <TextBlock Text="Felhasználó ID:" FontSize="12" Foreground="#94A3B8"/>
+                            <TextBox x:Name="TxtRoleUserId" Text="2"/>
+                            <TextBlock Text="Új szerepkör:" FontSize="12" Foreground="#94A3B8"/>
+                            <ComboBox x:Name="CmbNewRole">
+                                <ComboBoxItem Content="0 - Utas (Passenger)" Tag="0"/>
+                                <ComboBoxItem Content="1 - Járművezető (Driver)" Tag="1" IsSelected="True"/>
+                                <ComboBoxItem Content="2 - Diszpécser (Dispatcher)" Tag="2"/>
+                                <ComboBoxItem Content="3 - Admin" Tag="3"/>
+                            </ComboBox>
+                            <Button Content="Szerepkör mentése" Click="BtnSetRole_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- ÁLLAPOTSOR -->
+        <Border Grid.Row="2" Background="#1E293B" BorderBrush="#334155" BorderThickness="0,1,0,0" Padding="12,0">
+            <TextBlock x:Name="TxtFooterStatus" Text="Kész." Foreground="#94A3B8" FontSize="12" VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,24 @@
+<Window x:Class="Transix.Dispatcher.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TRANSIX - Diszpécser dashboard" Height="420" Width="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#0F172A">
+    <Border Margin="25" Padding="25" Background="#1E293B" CornerRadius="12" BorderBrush="#334155" BorderThickness="1">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="TRANSIX" FontSize="26" FontWeight="Bold" Foreground="#38BDF8" HorizontalAlignment="Center"/>
+            <TextBlock Text="Diszpécseri dashboard" FontSize="12" Foreground="#94A3B8"/>
+
+            <TextBlock Text="Backend API URL" Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtApiUrl" Text="https://transix-gaaucxdbehdzepdv.westus3-01.azurewebsites.net/" Padding="8" Background="#0F172A" Foreground="White" BorderBrush="#475569" Margin="0,0,0,12"/>
+
+            <TextBlock Text="E-mail cím" Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,4"/>
+            <TextBox x:Name="TxtEmail" Text="" Padding="8" Background="#0F172A" Foreground="White" BorderBrush="#475569" Margin="0,0,0,12"/>
+
+            <TextBlock Text="Jelszó" Foreground="#CBD5E1" FontSize="12" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="TxtPassword" Padding="8" Background="#0F172A" Foreground="White" BorderBrush="#475569" Margin="0,0,0,20"/>
+
+            <Button Content="BEJELENTKEZÉS" Click="BtnLogin_Click" Padding="10" Background="#0284C7" Foreground="White" FontWeight="Bold" Cursor="Hand"/>
+            <TextBlock x:Name="TxtStatus" Foreground="#F87171" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</Window>
