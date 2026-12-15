@@ -256,7 +256,77 @@ namespace Transix.Api.Controllers
                 }
             });
         }
+        // GET: api/tickets/my
+        [HttpGet("/api/tickets/my")]
+        [Authorize]
+        public async Task<IActionResult> GetMyTickets()
+        {
+            var currentUserId = GetCurrentUserId();
+            if (currentUserId == null) return Unauthorized();
 
+            var tickets = await (from t in _context.Tickets
+                                 join trip in _context.Trips on t.TripId equals trip.Id
+                                 join route in _context.Routes on trip.RouteId equals route.Id
+                                 join startStop in _context.Stops on t.StartStopId equals startStop.Id
+                                 join endStop in _context.Stops on t.EndStopId equals endStop.Id
+                                 // Left join a helyfoglalásra és az ülésre, hogy akkor is visszaadja a jegyet, ha nincs ülőhely
+                                 join res in _context.Reservations on t.Id equals res.TicketId into resGroup
+                                 from r in resGroup.DefaultIfEmpty()
+                                 join seat in _context.Seats on r.SeatId equals seat.Id into seatGroup
+                                 from s in seatGroup.DefaultIfEmpty()
+                                 where t.UserId == currentUserId.Value
+                                 orderby t.CreatedAt descending
+                                 select new
+                                 {
+                                     t.Id,
+                                     t.TicketCode,
+                                     t.Price,
+                                     t.Status,
+                                     t.ValidatedAt,
+                                     t.CreatedAt,
+                                     SeatNumber = s != null ? s.SeatNumber : null,
+                                     Trip = new
+                                     {
+                                         trip.Id,
+                                         trip.ScheduledDeparture,
+                                         trip.ScheduledArrival,
+                                         trip.Status,
+                                         RouteNumber = route.RouteNumber,
+                                         RouteName = route.Name
+                                     },
+                                     StartStop = startStop.Name,
+                                     EndStop = endStop.Name
+                                 }).ToListAsync();
+
+            return Ok(tickets);
+        }
+
+        // GET: api/passes/my
+        [HttpGet("/api/passes/my")]
+        [Authorize]
+        public async Task<IActionResult> GetMyPasses()
+        {
+            var currentUserId = GetCurrentUserId();
+            if (currentUserId == null) return Unauthorized();
+
+            var passes = await (from up in _context.UserPasses
+                                join pt in _context.PassTypes on up.PassTypeId equals pt.Id
+                                where up.UserId == currentUserId.Value
+                                orderby up.ValidUntil descending
+                                select new
+                                {
+                                    up.Id,
+                                    up.PassCode,
+                                    up.ValidFrom,
+                                    up.ValidUntil,
+                                    up.Status,
+                                    PassTypeName = pt.Name,
+                                    pt.DurationDays,
+                                    pt.Price
+                                }).ToListAsync();
+
+            return Ok(passes);
+        }
         private ulong? GetCurrentUserId()
         {
             var idClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

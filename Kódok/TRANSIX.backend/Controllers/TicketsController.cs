@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Transix.Api.Data;
@@ -63,7 +64,7 @@ namespace Transix.Api.Controllers
 
             _context.Tickets.Add(ticket);
             await _context.SaveChangesAsync();
-
+            
             return Ok(ticket);
         }
 
@@ -87,5 +88,54 @@ namespace Transix.Api.Controllers
 
             return Ok(new { message = "Sikeres jegyérvényesítés!", ticketCode = ticket.TicketCode });
         }
+        // POST: api/tickets/{id}/cancel
+        [HttpPost("{id}/cancel")]
+        [Authorize]
+        public async Task<IActionResult> CancelTicket(ulong id)
+        {
+            var userIdClaim = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (!ulong.TryParse(userIdClaim, out var currentUserId))
+                return Unauthorized();
+
+            var isStaff = User.IsInRole("admin") || User.IsInRole("dispatcher");
+
+            var ticket = await _context.Tickets.FindAsync(id);
+            if (ticket == null) return NotFound("A jegy nem található!");
+
+            if (!isStaff && ticket.UserId != currentUserId)
+                return Forbid();
+
+            if (ticket.ValidatedAt != null || ticket.Status.ToString().Equals("validated", StringComparison.OrdinalIgnoreCase))
+                return BadRequest("A felhasznált jegy már nem mondható le!");
+
+            if (ticket.Status.ToString().Equals("cancelled", StringComparison.OrdinalIgnoreCase))
+                return BadRequest("A jegy már le van mondva!");
+
+            // 1. Helyfoglalás törlése, hogy más lefoglalhassa az ülést
+            var reservation = await _context.Reservations.FirstOrDefaultAsync(r => r.TicketId == ticket.Id);
+            if (reservation != null)
+            {
+                _context.Reservations.Remove(reservation);
+            }
+
+            // 2. Státusz átállítása 'cancelled'-re (így megmarad a "Lemondott" fülön!)
+            // Írd át a saját TicketStatus enumod megfelelő értékére (pl. TicketStatus.Cancelled vagy TicketStatus.cancelled)
+            ticket.Status = Enum.Parse<TicketStatus>("cancelled", ignoreCase: true);
+
+            // 3. Értesítés létrehozása a notifications táblában
+            _context.Notifications.Add(new Notification
+            {
+                UserId = ticket.UserId,
+                Title = "Jegy lemondva",
+                Message = $"A(z) {ticket.TicketCode} kódú jegyedet sikeresen lemondtad.",
+                Type = Enum.Parse<NotificationType>("ticket", ignoreCase: true), // Írd át a saját NotificationType enumodra!
+                IsRead = false,
+                CreatedAt = DateTime.Now
+            });
+
+            await _context.SaveChangesAsync();
+            return Ok(new { message = "A jegy sikeresen lemondva!" });
+        }
+        
     }
 }

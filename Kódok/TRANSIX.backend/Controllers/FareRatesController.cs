@@ -19,6 +19,7 @@ namespace Transix.Api.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetFareRates()
         {
             var fareRates = await _context.FareRates.OrderBy(f => f.MinKm).ToListAsync();

@@ -21,6 +21,7 @@ namespace Transix.Api.Controllers
 
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> GetPassTypes()
         {
             var passTypes = await _context.PassTypes.Where(p => p.IsActive).ToListAsync();
