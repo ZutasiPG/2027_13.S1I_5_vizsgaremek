@@ -7,7 +7,7 @@ using Transix.Api.Models;
 
 namespace Transix.Api.Controllers
 {
-    [Authorize(Roles = "admin,dispatcher")]
+
     [Route("api/[controller]")]
     [ApiController]
     public class TripsController : ControllerBase
@@ -20,6 +20,7 @@ namespace Transix.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "driver,admin,dispatcher")]
         public async Task<IActionResult> CreateTrip(CreateTripDto dto)
         {
             var trip = new Trip

@@ -8,7 +8,6 @@ using Route = Transix.Api.Models.Route;
 
 namespace Transix.Api.Controllers
 {
-    [Authorize(Roles = "admin,dispatcher")]
     [Route("api/[controller]")]
     [ApiController]
     public class RoutesController : ControllerBase
@@ -48,7 +47,6 @@ namespace Transix.Api.Controllers
             {
                 query = query.Where(r => r.IsActive);
             }
-
             var routes = await query
                 .Select(r => new
                 {
@@ -67,7 +65,37 @@ namespace Transix.Api.Controllers
             var stops = await _context.Stops.ToListAsync();
             return Ok(stops);
         }
+        // GET: api/routes/{routeId}/stops
+        [HttpGet("{routeId}/stops")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetStopsByRoute(ulong routeId)
+        {
+            var routeExists = await _context.Routes.AnyAsync(r => r.Id == routeId);
+            if (!routeExists)
+                return NotFound("Az útvonal nem található!");
 
+            var routeStops = await _context.RouteStops
+                .Where(rs => rs.RouteId == routeId)
+                .Join(_context.Stops,
+                      rs => rs.StopId,
+                      s => s.Id,
+                      (rs, s) => new
+                      {
+                          rs.RouteId,
+                          rs.StopId,
+                          rs.StopOrder,
+                          rs.DistanceFromStartKm,
+                          rs.TravelTimeMinutes,
+                          StopName = s.Name,
+                          s.City,
+                          s.Latitude,
+                          s.Longitude
+                      })
+                .OrderBy(x => x.StopOrder)
+                .ToListAsync();
+
+            return Ok(routeStops);
+        }
         [HttpPost]
         public async Task<IActionResult> CreateRoute(CreateRouteDto dto)
         {
