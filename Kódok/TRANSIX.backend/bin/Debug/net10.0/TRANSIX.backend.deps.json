@@ -22,8 +22,7 @@
         "runtime": {
           "lib/net6.0/BCrypt.Net-Next.dll": {
             "assemblyVersion": "4.0.3.0",
-            "fileVersion": "4.0.3.0",
-            "localPath": "BCrypt.Net-Next.dll"
+            "fileVersion": "4.0.3.0"
           }
         }
       },
@@ -34,8 +33,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53112",
-            "localPath": "Microsoft.AspNetCore.Authentication.JwtBearer.dll"
+            "fileVersion": "8.0.23.53112"
           }
         }
       },
@@ -46,8 +44,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103",
-            "localPath": "Microsoft.EntityFrameworkCore.dll"
+            "fileVersion": "8.0.23.53103"
           }
         }
       },
@@ -55,8 +52,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Abstractions.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103",
-            "localPath": "Microsoft.EntityFrameworkCore.Abstractions.dll"
+            "fileVersion": "8.0.23.53103"
           }
         }
       },
@@ -67,8 +63,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.EntityFrameworkCore.Relational.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.23.53103",
-            "localPath": "Microsoft.EntityFrameworkCore.Relational.dll"
+            "fileVersion": "8.0.23.53103"
           }
         }
       },
@@ -76,8 +71,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Abstractions.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.Abstractions.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -88,8 +82,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.JsonWebTokens.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -100,8 +93,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Logging.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.Logging.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -113,8 +105,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Protocols.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.Protocols.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -126,8 +117,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.Protocols.OpenIdConnect.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -138,8 +128,7 @@
         "runtime": {
           "lib/net8.0/Microsoft.IdentityModel.Tokens.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "Microsoft.IdentityModel.Tokens.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       },
@@ -147,8 +136,7 @@
         "runtime": {
           "lib/netstandard2.0/Microsoft.OpenApi.dll": {
             "assemblyVersion": "1.6.14.0",
-            "fileVersion": "1.6.14.0",
-            "localPath": "Microsoft.OpenApi.dll"
+            "fileVersion": "1.6.14.0"
           }
         }
       },
@@ -156,8 +144,7 @@
         "runtime": {
           "lib/net8.0/MySqlConnector.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.3.5.0",
-            "localPath": "MySqlConnector.dll"
+            "fileVersion": "2.3.5.0"
           }
         }
       },
@@ -169,8 +156,7 @@
         "runtime": {
           "lib/net8.0/Pomelo.EntityFrameworkCore.MySql.dll": {
             "assemblyVersion": "8.0.0.0",
-            "fileVersion": "8.0.0.0",
-            "localPath": "Pomelo.EntityFrameworkCore.MySql.dll"
+            "fileVersion": "8.0.0.0"
           }
         }
       },
@@ -188,8 +174,7 @@
         "runtime": {
           "lib/net8.0/Swashbuckle.AspNetCore.Swagger.dll": {
             "assemblyVersion": "6.6.2.0",
-            "fileVersion": "6.6.2.401",
-            "localPath": "Swashbuckle.AspNetCore.Swagger.dll"
+            "fileVersion": "6.6.2.401"
           }
         }
       },
@@ -200,8 +185,7 @@
         "runtime": {
           "lib/net8.0/Swashbuckle.AspNetCore.SwaggerGen.dll": {
             "assemblyVersion": "6.6.2.0",
-            "fileVersion": "6.6.2.401",
-            "localPath": "Swashbuckle.AspNetCore.SwaggerGen.dll"
+            "fileVersion": "6.6.2.401"
           }
         }
       },
@@ -209,8 +193,7 @@
         "runtime": {
           "lib/net8.0/Swashbuckle.AspNetCore.SwaggerUI.dll": {
             "assemblyVersion": "6.6.2.0",
-            "fileVersion": "6.6.2.401",
-            "localPath": "Swashbuckle.AspNetCore.SwaggerUI.dll"
+            "fileVersion": "6.6.2.401"
           }
         }
       },
@@ -222,8 +205,7 @@
         "runtime": {
           "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
             "assemblyVersion": "7.0.3.0",
-            "fileVersion": "7.0.3.41017",
-            "localPath": "System.IdentityModel.Tokens.Jwt.dll"
+            "fileVersion": "7.0.3.41017"
           }
         }
       }

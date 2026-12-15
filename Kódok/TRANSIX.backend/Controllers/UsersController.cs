@@ -75,6 +75,76 @@ namespace Transix.Api.Controllers
 
             return Ok(users);
         }
+        // GET: api/users/{id}/wallet
+        [HttpGet("{id}/wallet")]
+        public async Task<IActionResult> GetUserTicketsAndPasses(ulong id)
+        {
+            var currentUserId = GetCurrentUserId();
+            var isStaff = User.IsInRole("admin") || User.IsInRole("dispatcher");
+
+            // Csak a saját jegyeit/bérleteit láthatja, vagy admin/dispatcher
+            if (!isStaff && currentUserId != id)
+                return Forbid();
+
+            var userExists = await _context.Users.AnyAsync(u => u.Id == id);
+            if (!userExists)
+                return NotFound("A felhasználó nem található!");
+
+            // 1. Felhasználó jegyeinek lekérdezése (útvonal, járat és megálló adatokkal)
+            var tickets = await (from t in _context.Tickets
+                                 join trip in _context.Trips on t.TripId equals trip.Id
+                                 join route in _context.Routes on trip.RouteId equals route.Id
+                                 join startStop in _context.Stops on t.StartStopId equals startStop.Id
+                                 join endStop in _context.Stops on t.EndStopId equals endStop.Id
+                                 where t.UserId == id
+                                 orderby t.CreatedAt descending
+                                 select new
+                                 {
+                                     t.Id,
+                                     t.TicketCode,
+                                     t.Price,
+                                     t.Status,
+                                     t.ValidatedAt,
+                                     t.CreatedAt,
+                                     Trip = new
+                                     {
+                                         trip.Id,
+                                         trip.ScheduledDeparture,
+                                         trip.ScheduledArrival,
+                                         trip.Status,
+                                         RouteNumber = route.RouteNumber,
+                                         RouteName = route.Name
+                                     },
+                                     StartStop = new { startStop.Id, startStop.Name, startStop.City },
+                                     EndStop = new { endStop.Id, endStop.Name, endStop.City }
+                                 }).ToListAsync();
+
+            // 2. Felhasználó bérleteinek lekérdezése (bérlettípus nevével)
+            var passes = await (from up in _context.UserPasses
+                                join pt in _context.PassTypes on up.PassTypeId equals pt.Id
+                                where up.UserId == id
+                                orderby up.ValidUntil descending
+                                select new
+                                {
+                                    up.Id,
+                                    up.PassCode,
+                                    up.ValidFrom,
+                                    up.ValidUntil,
+                                    up.Status,
+                                    up.CreatedAt,
+                                    PassTypeName = pt.Name,
+                                    pt.DurationDays,
+                                    pt.Price,
+                                    pt.TargetDiscount
+                                }).ToListAsync();
+
+            return Ok(new
+            {
+                UserId = id,
+                Tickets = tickets,
+                Passes = passes
+            });
+        }
         // PUT: api/users/{id}
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateUser(ulong id, UpdateUserDto dto)

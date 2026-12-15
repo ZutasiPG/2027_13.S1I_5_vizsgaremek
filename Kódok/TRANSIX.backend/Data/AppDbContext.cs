@@ -40,6 +40,8 @@ namespace Transix.Api.Data
             modelBuilder.Entity<AuditLog>()
                 .Property(a => a.OperationType)
                 .HasConversion<string>();
+            modelBuilder.Entity<RouteStop>()
+                .HasKey(rs => new { rs.RouteId, rs.StopOrder });
         }
     }
 }

@@ -7,7 +7,7 @@ using Transix.Api.Models;
 
 namespace Transix.Api.Controllers
 {
-    [Authorize(Roles = "admin,dispatcher")]
+
     [Route("api/[controller]")]
     [ApiController]
     public class PassTypesController : ControllerBase
@@ -28,6 +28,7 @@ namespace Transix.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "admin,dispatcher")]
         public async Task<IActionResult> CreatePassType(CreatePassTypeDto dto)
         {
             var passType = new PassType
@@ -46,6 +47,7 @@ namespace Transix.Api.Controllers
         }
 
         [HttpPut("{id}/deactivate")]
+        [Authorize(Roles = "admin,dispatcher")]
         public async Task<IActionResult> DeactivatePassType(ulong id)
         {
             var passType = await _context.PassTypes.FindAsync(id);

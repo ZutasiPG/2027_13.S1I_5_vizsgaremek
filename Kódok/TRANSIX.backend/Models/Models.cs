@@ -66,7 +66,6 @@ namespace Transix.Api.Models
 
     public class RouteStop
     {
-        public ulong Id { get; set; }
         public ulong RouteId { get; set; }
         public ulong StopId { get; set; }
         public uint StopOrder { get; set; }
